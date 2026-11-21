@@ -465,7 +465,8 @@ public class JenkinsRuleTest {
             @Override
             public WebResponse getResponse(WebRequest request) throws IOException {
                 WebResponse response = super.getResponse(request);
-                if (request.getUrl().getFile().endsWith("hudson-behavior.js")) {
+                String file = request.getUrl().getFile();
+                if (file.endsWith("hudson-behavior.js") || file.endsWith("legacy.js")) {
                     contentType.set(response.getContentType());
                 }
                 return response;
